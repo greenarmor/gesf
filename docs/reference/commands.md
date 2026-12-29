@@ -128,14 +128,14 @@ The scan automatically detects your project's language and runs the correct tool
 
 | Detected Ecosystem | Dependency Auditor | Language-Agnostic Scanners |
 |-------------------|-------------------|---------------------------|
-| Node.js (pnpm/npm/yarn/bun) | Matching `audit` command | Trivy, Gitleaks, Semgrep |
-| Python (pip/poetry/uv) | `pip-audit` | Trivy, Gitleaks, Semgrep |
-| Rust | `cargo audit` | Trivy, Gitleaks, Semgrep |
-| Go | `govulncheck` | Trivy, Gitleaks, Semgrep |
-| Ruby | `bundle-audit` | Trivy, Gitleaks, Semgrep |
-| Java | OWASP Dependency-Check | Trivy, Gitleaks, Semgrep |
-| PHP | `composer audit` | Trivy, Gitleaks, Semgrep |
-| .NET | `dotnet list package --vulnerable` | Trivy, Gitleaks, Semgrep |
+| Node.js (pnpm/npm/yarn/bun) | Matching `audit` command | Trivy, Gitleaks, Semgrep, Suri |
+| Python (pip/poetry/uv) | `pip-audit` | Trivy, Gitleaks, Semgrep, Suri |
+| Rust | `cargo audit` | Trivy, Gitleaks, Semgrep, Suri |
+| Go | `govulncheck` | Trivy, Gitleaks, Semgrep, Suri |
+| Ruby | `bundle-audit` | Trivy, Gitleaks, Semgrep, Suri |
+| Java | OWASP Dependency-Check | Trivy, Gitleaks, Semgrep, Suri |
+| PHP | `composer audit` | Trivy, Gitleaks, Semgrep, Suri |
+| .NET | `dotnet list package --vulnerable` | Trivy, Gitleaks, Semgrep, Suri |
 
 SBOM scanning (Syft, Trivy SBOM, Grype) also runs for all ecosystems.
 
@@ -151,6 +151,7 @@ Example output:
   Trivy                          N/A
   Gitleaks                       N/A
   Semgrep                        N/A
+  Suri (SAST/DAST)               N/A
 ```
 
 ---

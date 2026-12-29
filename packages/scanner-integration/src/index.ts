@@ -126,6 +126,10 @@ export function runSemgrep(): ScanResult {
   return runScan("Semgrep", "semgrep", "--config auto --json .");
 }
 
+export function runSuri(): ScanResult {
+  return runScan("Suri (SAST/DAST)", "suri", "scan --code . --offline --format json -o reports/gesf-suri.json");
+}
+
 export function runSyft(): ScanResult {
   return runScan("Syft (SBOM)", "syft", ". -o cyclonedx-json");
 }
@@ -221,6 +225,7 @@ export function runAllScans(detection?: ProjectDetection): ScanResult[] {
     runTrivy(),
     runGitleaks(),
     runSemgrep(),
+    runSuri(),
   ];
 }
 

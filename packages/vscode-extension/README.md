@@ -58,7 +58,7 @@ Run `ges policy list` to see every available pack and `ges policy install <id>` 
 
 ## Requirements
 
-- [GESF CLI](https://www.npmjs.com/package/@greenarmor/ges) v1.7.0 or newer: `npm install -g @greenarmor/ges`
+- [GESF CLI](https://www.npmjs.com/package/@greenarmor/ges) v1.8.0 or newer: `npm install -g @greenarmor/ges`
 - Run `ges init` in your project to initialize compliance controls and select your country and frameworks
 
 ## Commands

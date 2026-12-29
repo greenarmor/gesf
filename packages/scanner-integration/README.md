@@ -2,7 +2,7 @@
 
 Security scanner integrations for the Green Engineering Standard Framework (GESF).
 
-Wraps industry-standard security scanners — Trivy, Gitleaks, Semgrep, npm audit, and pnpm audit — into a unified interface with structured results.
+Wraps industry-standard security scanners (Trivy, Gitleaks, Semgrep, Suri, npm audit, and pnpm audit) into a unified interface with structured results.
 
 ## Install
 
@@ -20,6 +20,7 @@ npm install @greenarmor/ges-scanner-integration
 | `runTrivy()` | Run Trivy container/filesystem scan |
 | `runGitleaks()` | Run Gitleaks secret detection |
 | `runSemgrep()` | Run Semgrep static analysis |
+| `runSuri()` | Run Suri vulnerability assessment (SAST/DAST, secrets, API, deps, TLS, ports) |
 | `runAllScans()` | Run all available scanners and collect results |
 | `formatScanResults(results)` | Format scan results as a human-readable summary |
 
@@ -48,6 +49,7 @@ if (secrets.status === 'found') {
 | Trivy | Container and filesystem scanning | Trivy installed |
 | Gitleaks | Secret detection in Git history | Gitleaks installed |
 | Semgrep | Static analysis for security patterns | Semgrep installed |
+| Suri | SAST/DAST, secrets, API, deps, TLS, ports | Suri installed (`suri` on PATH) |
 
 Scanners that are not installed are gracefully skipped with a `not_available` status.
 

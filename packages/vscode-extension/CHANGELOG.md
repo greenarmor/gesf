@@ -2,6 +2,12 @@
 
 All notable changes to the GESF VS Code extension.
 
+## [1.8.1] - 2026-12-29
+
+### Changed
+
+- Bundled GESF MCP server updated to `1.8.0`, which adds the Suri vulnerability assessment scanner (`run_scans` now reports SAST/DAST, secrets, deps, API, web, TLS, and ports findings alongside the existing scanners).
+
 ## [1.8.0] - 2026-11-19
 
 ### Added

@@ -30,7 +30,7 @@ When you run `ges scan`, GESF automatically detects your project's programming l
 | PHP | `composer.json`, `composer.lock` | composer (implied) |
 | .NET | `packages.lock.json`, `nuget.config` | nuget (implied) |
 
-If no known ecosystem is detected, the scan skips the dependency audit step but still runs language-agnostic scanners (Trivy, Gitleaks, Semgrep).
+If no known ecosystem is detected, the scan skips the dependency audit step but still runs language-agnostic scanners (Trivy, Gitleaks, Semgrep, Suri).
 
 ## Supported Scanners
 
@@ -59,6 +59,7 @@ The correct auditor is selected based on your detected package manager. Only the
 | **Trivy** | Container and dependency vulnerabilities | `brew install trivy` |
 | **Gitleaks** | Secrets committed to git history | `brew install gitleaks` |
 | **Semgrep** | Code pattern matching for security issues | `pip install semgrep` |
+| **Suri** | SAST/DAST, secrets, API checks, deps, TLS, ports | `pip install suri` (or `python3 -m suri`) |
 
 ### SBOM Scanners (Software Bill of Materials)
 
@@ -92,6 +93,7 @@ Exits with code **1** if any scanner reports failures. Use this in CI/CD pipelin
   Trivy                          N/A
   Gitleaks                       N/A
   Semgrep                        N/A
+  Suri (SAST/DAST)               N/A
   Syft (SBOM)                    N/A
   Trivy SBOM                     N/A
   Grype (SBOM scan)              N/A
@@ -109,6 +111,7 @@ Exits with code **1** if any scanner reports failures. Use this in CI/CD pipelin
   Trivy                          N/A
   Gitleaks                       N/A
   Semgrep                        N/A
+  Suri (SAST/DAST)               N/A
   Syft (SBOM)                    N/A
   Trivy SBOM                     N/A
   Grype (SBOM scan)              N/A
@@ -126,6 +129,7 @@ Exits with code **1** if any scanner reports failures. Use this in CI/CD pipelin
   Trivy                          PASS
   Gitleaks                       PASS
   Semgrep                        N/A
+  Suri (SAST/DAST)               N/A
 ```
 
 ## How It Differs from `ges audit`
@@ -135,7 +139,7 @@ Exits with code **1** if any scanner reports failures. Use this in CI/CD pipelin
 | Scanners | 6 built-in (no install needed) | External tools (must be installed) |
 | What it scans | Source code patterns | Dependencies, git history, container images, SBOMs |
 | Language support | Pattern-matching across 20+ file types | Auto-detects ecosystem, runs matching auditor |
-| External deps | None | Trivy, Gitleaks, Semgrep, ecosystem-specific auditors (optional) |
+| External deps | None | Trivy, Gitleaks, Semgrep, Suri, ecosystem-specific auditors (optional) |
 | Finds | Code-level issues | Known CVEs, leaked secrets in git, dependency vulnerabilities |
 | SBOM | No | Yes (Syft, Trivy, Grype) |
 
